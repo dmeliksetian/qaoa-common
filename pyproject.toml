@@ -4,14 +4,27 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qaoa-common"
-version = "0.1.0"
-description = "Shared QAOA utilities: QUBO builder, circuit factory, ZNE folding, figures"
+version = "0.6.3"
+description = "Shared QAOA library: portfolio QUBO, instance store, metrics, baselines, circuits (X and XY mixers), exact simulation and optimization, figures and executors"
 requires-python = ">=3.12"
 dependencies = [
     "numpy",
-    "qiskit",
+    "scipy",
+    "qiskit>=2.4,<3",
+    "qiskit-opt-mapper>=0.2,<0.3",
     "matplotlib",
 ]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pandas", "qiskit-aer"]
+aer = ["qiskit-aer"]
+market = ["yfinance", "scikit-learn", "pandas"]
+
+[tool.setuptools.package-data]
+qaoa_common = ["data/instances/*.json"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::DeprecationWarning"]
 
 [tool.setuptools.packages.find]
 where = ["."]
